@@ -186,6 +186,9 @@ var T = {
     q3:'3. Твой класс', q3h:'Нужен, чтобы подставить его в сообщение организации',
     q4:'4. Когда тебе удобно приходить?', q4h:'Необязательно: мы добавим это в сообщение организации',
     when:{any:'Не важно',weekday:'После уроков в будни',weekend:'По выходным',holiday:'В каникулы'},
+    q5:'5. Ты уже пробовал(а) это направление?', q5h:'Организации проще подсказать, с чего начать',
+    exp:{zero:'Нет, я новичок',some:'Немного пробовал(а)',pro:'Уже занимаюсь'},
+    expMsg:{zero:'Опыта у меня пока нет.',some:'Я немного пробовал(а) это направление.',pro:'Я уже занимаюсь этим и хочу узнать, что у вас можно углубить.'},
     whenMsg:{any:'',weekday:'после уроков в будни',weekend:'по выходным',holiday:'в каникулы'},
     go:'Подобрать места', again:'Изменить ответы',
     err:'Выбери хотя бы один интерес и одну цель.',
@@ -198,7 +201,7 @@ var T = {
     match:'Совпадение с твоими ответами', why:'Почему подходит: ', whyGoal:'формат под твою цель', src:'Источник',
     nextT:'Что дальше', next:'1. Прочитай сообщение и при желании поправь. 2. Отправь его организации. 3. Дождись ответа и сходи на пробу. В сообщении уже есть вопросы: берут ли новичков, какое расписание и можно ли прийти на одно пробное занятие.',
     msgT:'Сообщение организации (можно изменить):',
-    msg:function(grade,ints,gp,when){return 'Здравствуйте! Я ученик '+grade+' класса из Актобе. Нашёл(а) вас на сайте «Сынап көр». Интересует направление «'+ints+'», хочу '+gp+'.'+(when?' Мне удобно приходить '+when+'.':'')+' Подскажите, пожалуйста: берут ли новичков без опыта, в какие дни и во сколько проходят занятия и можно ли прийти на одно пробное? Спасибо!';},
+    msg:function(grade,ints,gp,when,expm,beg){return 'Здравствуйте! Я ученик '+grade+' класса из Актобе. Нашёл(а) вас на сайте «Сынап көр». Интересует направление «'+ints+'», хочу '+gp+'.'+(expm?' '+expm:'')+(when?' Мне удобно приходить '+when+'.':'')+' Подскажите, пожалуйста: '+(beg?'берут ли новичков без опыта, ':'')+'в какие дни и во сколько проходят занятия и можно ли прийти на одно пробное? Спасибо!';},
     wa:'Написать в WhatsApp', ig:'Открыть Instagram', copy:'Скопировать сообщение', copied:'Скопировано ✓',
     nocontact:'Контакт организации добавим после проверки — пока скопируй сообщение и отправь любым удобным способом.',
     none:'Совпадений не нашлось. Попробуй выбрать другие интересы или другую цель.',
@@ -224,6 +227,9 @@ var T = {
     q3:'3. Сыныбың', q3h:'Ұйымға жазатын хабарламаға қосу үшін керек',
     q4:'4. Қашан келуге ыңғайлы?', q4h:'Міндетті емес: оны ұйымға хабарламаға қосамыз',
     when:{any:'Маңызды емес',weekday:'Сабақтан кейін, жұмыс күндері',weekend:'Демалыс күндері',holiday:'Демалыс кезінде'},
+    q5:'5. Бұл бағытты бұрын байқап көрдің бе?', q5h:'Ұйымға неден бастау керегін айту оңайырақ болады',
+    exp:{zero:'Жоқ, мен жаңадан бастаймын',some:'Аздап байқадым',pro:'Қазір айналысамын'},
+    expMsg:{zero:'Менде әлі тәжірибе жоқ.',some:'Мен бұл бағытты аздап байқап көрдім.',pro:'Мен бұл бағытпен қазір айналысамын, сіздерде нені тереңдетуге болатынын білгім келеді.'},
     whenMsg:{any:'',weekday:'сабақтан кейін жұмыс күндері',weekend:'демалыс күндері',holiday:'демалыс кезінде'},
     go:'Орындарды таңдау', again:'Жауаптарды өзгерту',
     err:'Кемінде бір қызығушылық пен бір мақсат таңда.',
@@ -236,7 +242,7 @@ var T = {
     match:'Жауаптарыңа сәйкестік', why:'Неге сәйкес: ', whyGoal:'мақсатыңа сай формат', src:'Дереккөз',
     nextT:'Әрі қарай', next:'1. Хабарламаны оқып, қаласаң түзет. 2. Ұйымға жібер. 3. Жауабын күтіп, байқап көр. Хабарламада сұрақтар бар: бастаушыларды қабылдай ма, сабақ кестесі қандай және бір сынақ сабағына келуге бола ма.',
     msgT:'Ұйымға хабарлама (өзгертуге болады):',
-    msg:function(grade,ints,gp,when){return 'Сәлеметсіз бе! Мен Ақтөбедегі '+grade+'-сынып оқушысымын. Сіздерді «Сынап көр» сайтынан таптым. «'+ints+'» бағыты бойынша '+gp+'.'+(when?' Маған '+when+' келу ыңғайлы.':'')+' Айтып жіберіңізші: тәжірибесі жоқ бастаушыларды қабылдайсыздар ма, сабақ қай күндері және қай уақытта өтеді, бір сынақ сабағына келуге бола ма? Рахмет!';},
+    msg:function(grade,ints,gp,when,expm,beg){return 'Сәлеметсіз бе! Мен Ақтөбедегі '+grade+'-сынып оқушысымын. Сіздерді «Сынап көр» сайтынан таптым. «'+ints+'» бағыты бойынша '+gp+'.'+(expm?' '+expm:'')+(when?' Маған '+when+' келу ыңғайлы.':'')+' Айтып жіберіңізші: '+(beg?'тәжірибесі жоқ бастаушыларды қабылдайсыздар ма, ':'')+'сабақ қай күндері және қай уақытта өтеді, бір сынақ сабағына келуге бола ма? Рахмет!';},
     wa:'WhatsApp-қа жазу', ig:'Instagram ашу', copy:'Хабарламаны көшіру', copied:'Көшірілді ✓',
     nocontact:'Ұйым байланысын тексергеннен кейін қосамыз — әзірше хабарламаны көшіріп, өзіңе ыңғайлы жолмен жібер.',
     none:'Сәйкестік табылмады. Басқа қызығушылықтарды немесе басқа мақсатты таңдап көр.',
@@ -247,7 +253,7 @@ var T = {
   }
 };
 
-var state = { lang:'ru', theme:'light', interests:[], goal:'', grade:'10', when:'any', results:null, anim:true };
+var state = { lang:'ru', theme:'light', interests:[], goal:'', grade:'10', when:'any', exp:'zero', results:null, anim:true };
 
 /* ===== Логика подбора ===== */
 function scorePlaces(interests, goal){
@@ -305,6 +311,8 @@ function render(){
     ['8','9','10','11'].forEach(function(g){ h += '<option'+(state.grade===g?' selected':'')+'>'+g+'</option>'; });
     h += '</select></div><div class="card" style="--d:'+(d++)+'"><h2>'+t.q4+'</h2><p class="hint">'+t.q4h+'</p><select id="when">';
     ['any','weekday','weekend','holiday'].forEach(function(w){ h += '<option value="'+w+'"'+(state.when===w?' selected':'')+'>'+esc(t.when[w])+'</option>'; });
+    h += '</select></div><div class="card" style="--d:'+(d++)+'"><h2>'+t.q5+'</h2><p class="hint">'+t.q5h+'</p><select id="exp">';
+    ['zero','some','pro'].forEach(function(w){ h += '<option value="'+w+'"'+(state.exp===w?' selected':'')+'>'+esc(t.exp[w])+'</option>'; });
     h += '</select></div><button type="button" class="btn" id="go">'+t.go+'</button><div class="err" id="err"></div>';
     h += '<div class="card" style="--d:'+(d++)+'"><h2>'+esc(t.faqT)+'</h2>';
     t.faq.forEach(function(f){ h += '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>'; });
@@ -319,7 +327,7 @@ function render(){
       var p = r.p, L = p[state.lang], pct = matchPct(r.score, state.interests.length);
       var why = r.matched.map(function(k){ return t.i[k]; });
       if (r.goalMatch) why.push(t.whyGoal);
-      var msg = t.msg(state.grade, ints, t.gp[state.goal], t.whenMsg[state.when]);
+      var msg = t.msg(state.grade, ints, t.gp[state.goal], t.whenMsg[state.when], t.expMsg[state.exp], state.exp !== 'pro');
       h += '<div class="card place" style="--d:'+(d++)+'"><h3>'+(idx+1)+'. '+esc(L.name)+'</h3><div>';
       p.kinds.forEach(function(k){ h += '<span class="tag'+(k===state.goal?' hit':'')+'">'+esc(t.fmt[k])+'</span>'; });
       h += '</div><div class="mlabel"><span>'+esc(t.match)+'</span><b>'+pct+'%</b></div><div class="meter"><i data-w="'+pct+'"></i></div>';
@@ -383,6 +391,7 @@ function onClick(e){
   if (el.id === 'go') {
     var sel = document.getElementById('grade'); if (sel) state.grade = sel.value;
     var sw = document.getElementById('when'); if (sw) state.when = sw.value;
+    var se = document.getElementById('exp'); if (se) state.exp = se.value;
     if (!state.interests.length || !state.goal) { document.getElementById('err').textContent = T[state.lang].err; return; }
     state.results = scorePlaces(state.interests, state.goal);
     state.anim = true; render(); window.scrollTo(0,0); return;
